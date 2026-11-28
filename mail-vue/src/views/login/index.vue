@@ -1,5 +1,5 @@
 <template>
-  <div id="login-box" v-loading="oauthLoading" element-loading-text="登录中...">
+  <div id="login-box" class="theme-dark" v-loading="oauthLoading" element-loading-text="登录中...">
     <!-- 深空背景：径向星云 + 网格点阵 + 扫光线 -->
     <div class="ci-login-bg">
       <div class="ci-login-bg__nebula ci-login-bg__nebula--1"></div>
