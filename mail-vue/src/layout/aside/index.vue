@@ -133,7 +133,7 @@ function exitDemo() {
 /* 整个侧边栏：深色玻璃 + 自动扫光 */
 .scroll {
   height: 100%;
-  background: linear-gradient(180deg, #0d1428 0%, #0a0e1a 100%);
+  background: linear-gradient(180deg, var(--ci-bg-panel) 0%, var(--ci-bg-page) 100%);
   border-right: 1px solid rgba(0, 229, 255, 0.12);
   position: relative;
   overflow: hidden;
@@ -309,7 +309,7 @@ function exitDemo() {
     border-top: 1px solid rgba(0, 229, 255, 0.1);
     transition: color .2s;
     &:hover {
-      color: #fff;
+      color: var(--ci-text-1);
     }
   }
 }
