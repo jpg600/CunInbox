@@ -31,7 +31,9 @@ body {
 }
 
 /* ---------------- 主题色 CSS 变量 ---------------- */
-:root {
+/* .theme-dark 用于登录页等“固定深色”区域：在明亮模式下也能拿到完整的深色变量 */
+:root,
+.theme-dark {
     /* === CunInbox 主色系 === */
     --ci-cyan: #00e5ff;            /* Primary 青色霓虹 */
     --ci-cyan-50: rgba(0, 229, 255, 0.5);
@@ -71,6 +73,7 @@ body {
     --ci-glass: rgba(15, 23, 43, 0.55);
     --ci-glass-border: rgba(0, 229, 255, 0.15);
     --ci-glass-blur: saturate(140%) blur(18px);
+    --ci-fill-soft: rgba(255, 255, 255, 0.05);
 
     /* === 阴影/辉光 === */
     --ci-glow-cyan: 0 0 12px rgba(0, 229, 255, 0.35), 0 0 32px rgba(0, 229, 255, 0.12);
@@ -136,6 +139,121 @@ body {
 
     /* === 字体 === */
     --ci-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ---------------- 明亮主题（html 未带 .dark 时生效） ---------------- */
+/* 说明：:root 里放的是深色主题，这里用更高优先级覆盖为浅色，
+   这样 index.html 里的明暗切换（移除 .dark）才能真正变成亮色。 */
+html:not(.dark) {
+    /* 品牌色：在白底上加深，保证文字对比度 */
+    --ci-cyan: #0e7490;
+    --ci-cyan-50: rgba(14, 116, 144, 0.5);
+    --ci-cyan-20: rgba(14, 116, 144, 0.2);
+    --ci-cyan-10: rgba(14, 116, 144, 0.1);
+    --ci-cyan-05: rgba(14, 116, 144, 0.05);
+
+    --ci-indigo: #2563eb;
+    --ci-indigo-20: rgba(37, 99, 235, 0.2);
+    --ci-indigo-10: rgba(37, 99, 235, 0.1);
+
+    --ci-purple: #7c3aed;
+    --ci-purple-20: rgba(124, 58, 237, 0.2);
+    --ci-purple-10: rgba(124, 58, 237, 0.1);
+
+    --ci-red: #dc2626;
+    --ci-red-20: rgba(220, 38, 38, 0.2);
+    --ci-green: #059669;
+    --ci-green-20: rgba(5, 150, 105, 0.2);
+    --ci-amber: #d97706;
+    --ci-amber-20: rgba(217, 119, 6, 0.2);
+
+    /* === 面层级：真正明亮的底色 === */
+    --ci-bg-page: #f3f6fb;
+    --ci-bg-panel: #ffffff;
+    --ci-bg-elev: #f8fafd;
+    --ci-bg-terminal: #eef3fa;
+    --ci-border: #dde5f0;
+    --ci-border-strong: #c2cfe0;
+
+    /* === 文字三级：深色字 === */
+    --ci-text-1: #0f1b2d;
+    --ci-text-2: #3b4a61;
+    --ci-text-3: #6b7a90;
+
+    /* === 玻璃/蒙层 === */
+    --ci-glass: rgba(255, 255, 255, 0.78);
+    --ci-glass-border: rgba(8, 145, 178, 0.22);
+    --ci-fill-soft: rgba(15, 27, 45, 0.06);
+
+    /* === 阴影/辉光：收敛一些，避免白底上发灰 === */
+    --ci-glow-cyan: 0 0 10px rgba(8, 145, 178, 0.18), 0 0 26px rgba(8, 145, 178, 0.08);
+    --ci-glow-indigo: 0 0 10px rgba(37, 99, 235, 0.18);
+    --ci-glow-purple: 0 0 10px rgba(124, 58, 237, 0.18);
+    --ci-glow-red: 0 0 10px rgba(220, 38, 38, 0.2);
+
+    /* === Element Plus 明亮变量 === */
+    --el-color-primary: #0e7490;
+    --el-color-primary-dark-2: #155e75;
+    --el-color-primary-light-3: #0891b2;
+    --el-color-primary-light-5: #67b7c7;
+    --el-color-primary-light-7: #a8d5dd;
+    --el-color-primary-light-9: rgba(14, 116, 144, 0.1);
+    --el-color-success: #059669;
+    --el-color-warning: #d97706;
+    --el-color-danger: #dc2626;
+    --el-color-info: #2563eb;
+
+    --el-bg-color: #ffffff;
+    --el-bg-color-page: #f3f6fb;
+    --el-bg-color-overlay: #ffffff;
+    --el-fill-color-blank: #ffffff;
+    --el-fill-color-light: #f3f6fb;
+    --el-fill-color-lighter: #f8fafd;
+    --el-fill-color-extra-light: #fbfcfe;
+    --el-border-color: #dde5f0;
+    --el-border-color-light: #e6ecf5;
+    --el-border-color-lighter: #eef2f8;
+    --el-text-color-primary: #0f1b2d;
+    --el-text-color-regular: #3b4a61;
+    --el-text-color-secondary: #6b7a90;
+    --el-text-color-placeholder: #9aa8bb;
+    --el-mask-color: rgba(255, 255, 255, 0.9);
+    --el-overlay-color: rgba(15, 27, 45, 0.5);
+
+    /* === 兼容旧变量 === */
+    --extra-light-fill: #f8fafd;
+    --light-ill: #f1f5fb;
+    --light-border: #dde5f0;
+    --aside-backgound: #ffffff;
+    --loadding-background: rgba(243, 246, 251, 0.9);
+    --dark-border: #c2cfe0;
+    --base-fill: #f8fafd;
+    --regular-text-color: #3b4a61;
+    --light-border-color: #dde5f0;
+    --aside-right-border: 2px 0 8px rgba(15, 27, 45, 0.08);
+    --choose-account-background: rgba(8, 145, 178, 0.08);
+    --email-scroll-content-color: rgba(59, 74, 97, 0.6);
+    --email-hover-background: #f1f5fb;
+    --form-desc-color: #3b4a61;
+    --login-switch-color: #0e7490;
+    --scrollbar-track-color: #dde5f0;
+    --base-border-color: #dde5f0;
+    --secondary-text-color: #3b4a61;
+    --message-block-color: rgba(255, 255, 255, 0.55);
+}
+
+/* 浅色下选中文字保持深色，避免白字白底 */
+html:not(.dark) ::selection {
+    color: #0f1b2d;
+}
+
+/* 明亮模式下主按钮改用白字（青色底更深，深色字会看不清） */
+html:not(.dark) .el-button--primary {
+    color: #ffffff !important;
+    --el-button-hover-bg-color: #0891b2;
+    --el-button-hover-border-color: #0891b2;
+    --el-button-active-bg-color: #155e75;
+    --el-button-active-border-color: #155e75;
 }
 
 /* ---------------- 全局滚动条 ---------------- */
