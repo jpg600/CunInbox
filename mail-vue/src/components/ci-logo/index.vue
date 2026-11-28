@@ -58,7 +58,7 @@ const customStyle = computed(() => ({}))
     font-weight: 800;
     letter-spacing: .5px;
     font-size: 18px;
-    color: #e5edff;
+    color: var(--ci-text-1);
     em {
       font-style: normal;
       background: linear-gradient(90deg, #00e5ff, #8b5cf6);
